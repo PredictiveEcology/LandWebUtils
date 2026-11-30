@@ -15,7 +15,7 @@
 #' @export
 #' @rdname plotFMA
 plotFMA <- function(x, provs, caribou = NULL, xsr = NULL, title = NULL, png = NULL) {
-  provs <- sf::st_transform(provs, x)
+  provs <- sf::st_transform(provs, sf::st_crs(x))
 
   ## regular boring old plot
   if (!is.null(png)) agg_png(filename = png, width = 1200, height = 800)
@@ -37,7 +37,7 @@ plotFMA <- function(x, provs, caribou = NULL, xsr = NULL, title = NULL, png = NU
 #' @export
 #' @rdname plotFMA
 plotLandWeb <- function(x, provs, caribou = NULL, xsr = NULL, title = NULL, png = NULL) {
-  provs <- sf::st_transform(provs, x)
+  provs <- sf::st_transform(provs, sf::st_crs(x))
 
   ## regular boring old plot
   if (!is.null(png)) agg_png(filename = png, width = 1800, height = 1200)

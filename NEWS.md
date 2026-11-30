@@ -2,6 +2,8 @@
 
 * `plotFMA()` and `plotLandWeb()` write their PNGs with `ragg::agg_png()`. The base-graphics map was drawn with `grDevices::png()`, whose cairo or Xlib device is slower; the ggplot version already got `ragg` from `ggsave()` whenever it was installed, and now names it, so a missing `ragg` fails instead of quietly falling back. Adds `ragg` to `Imports`.
 
+* `plotFMA()` and `plotLandWeb()` work with current sf again. They passed the FMA object itself as the target CRS of `sf::st_transform()`, which sf no longer accepts ("the condition has length > 1"); they now pass its `sf::st_crs()`.
+
 # LandWebUtils 1.1.1 (2026-11-25)
 
 * New `top_species()`: the `n` most abundant species of a landscape from their shares (ties by name, in C-locale order; `shares` names and `n` are checked), for reports that keep only the common species (1.1.0.9002).
