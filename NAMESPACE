@@ -191,11 +191,9 @@ importFrom(ggplot2,
   xlab,
   ylab
 )
-importFrom(grDevices,
-  dev.off,
-  png
-)
+importFrom(grDevices,dev.off)
 importFrom(pemisc,createPrjFile)
+importFrom(ragg,agg_png)
 importFrom(rasterVis,
   PuOrTheme,
   levelplot

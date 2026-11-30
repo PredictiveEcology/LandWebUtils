@@ -27,6 +27,7 @@ Imports:
     nngeo,
     methods,
     pemisc,
+    ragg,
     rasterVis,
     reproducible,
     scales,

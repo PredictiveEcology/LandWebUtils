@@ -54,8 +54,8 @@ NULL
 #' @importFrom ggplot2 xlab
 #' @importFrom ggplot2 ylab
 #' @importFrom grDevices dev.off
-#' @importFrom grDevices png
 #' @importFrom pemisc createPrjFile
+#' @importFrom ragg agg_png
 #' @importFrom rasterVis levelplot
 #' @importFrom rasterVis PuOrTheme
 #' @importFrom reproducible asPath

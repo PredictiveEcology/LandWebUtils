@@ -18,7 +18,7 @@ plotFMA <- function(x, provs, caribou = NULL, xsr = NULL, title = NULL, png = NU
   provs <- sf::st_transform(provs, x)
 
   ## regular boring old plot
-  if (!is.null(png)) png(filename = png, width = 1200, height = 800)
+  if (!is.null(png)) agg_png(filename = png, width = 1200, height = 800)
   plot(provs)
   plot(x[, "Name"], main = title, col = "lightblue", add = TRUE)
   if (!is.null(caribou)) plot(caribou, col = "magenta", add = TRUE)
@@ -30,7 +30,7 @@ plotFMA <- function(x, provs, caribou = NULL, xsr = NULL, title = NULL, png = NU
 
   if (!is.null(png)) {
     png2 <- gsub("[.]png", "_gg.png", png)
-    ggsave(png2, x_gg, width = 12, height = 8) ## a bit slow...
+    ggsave(png2, x_gg, width = 12, height = 8, device = agg_png) ## a bit slow...
   }
 }
 
@@ -40,7 +40,7 @@ plotLandWeb <- function(x, provs, caribou = NULL, xsr = NULL, title = NULL, png 
   provs <- sf::st_transform(provs, x)
 
   ## regular boring old plot
-  if (!is.null(png)) png(filename = png, width = 1800, height = 1200)
+  if (!is.null(png)) agg_png(filename = png, width = 1800, height = 1200)
   plot(provs)
   plot(x, main = title, col = "lightblue", add = TRUE)
   if (!is.null(caribou)) plot(caribou, col = "magenta", add = TRUE)
@@ -52,7 +52,7 @@ plotLandWeb <- function(x, provs, caribou = NULL, xsr = NULL, title = NULL, png 
 
   if (!is.null(png)) {
     png2 <- gsub("[.]png", "_gg.png", png)
-    ggsave(png2, x_gg, width = 18, height = 12) ## a bit slow...
+    ggsave(png2, x_gg, width = 18, height = 12, device = agg_png) ## a bit slow...
   }
 }
 
