@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">LandWebUtils</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.1.1</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.1.1.9001</span>
       </span>
     </div>
 
@@ -44,9 +44,14 @@
   <div class="col-md-9 contents">
     <div class="page-header">
       <h1 data-toc-skip>Changelog <small></small></h1>
-      <small>Source: <a href="https://github.com/PredictiveEcology/LandWebUtils/blob/v1.1.1/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/PredictiveEcology/LandWebUtils/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="development version" id="landwebutils-development-version">LandWebUtils (development version)<a class="anchor" aria-label="anchor" href="#landwebutils-development-version"></a></h2>
+<ul><li><p><code><a href="../reference/plotFMA.html">plotFMA()</a></code> and <code><a href="../reference/plotFMA.html">plotLandWeb()</a></code> write their PNGs with <code><a href="https://ragg.r-lib.org/reference/agg_png.html" class="external-link">ragg::agg_png()</a></code>. The base-graphics map was drawn with <code><a href="https://rdrr.io/r/grDevices/png.html" class="external-link">grDevices::png()</a></code>, whose cairo or Xlib device is slower; the ggplot version already got <code>ragg</code> from <code>ggsave()</code> whenever it was installed, and now names it, so a missing <code>ragg</code> fails instead of quietly falling back. Adds <code>ragg</code> to <code>Imports</code>.</p></li>
+<li><p><code><a href="../reference/plotFMA.html">plotFMA()</a></code> and <code><a href="../reference/plotFMA.html">plotLandWeb()</a></code> work with current sf again. They passed the FMA object itself as the target CRS of <code><a href="https://r-spatial.github.io/sf/reference/st_transform.html" class="external-link">sf::st_transform()</a></code>, which sf no longer accepts (“the condition has length &gt; 1”); they now pass its <code><a href="https://r-spatial.github.io/sf/reference/st_crs.html" class="external-link">sf::st_crs()</a></code>.</p></li>
+</ul></div>
     <div class="section level2">
 <h2 class="page-header" data-toc-text="1.1.1" id="landwebutils-111-2026-11-25">LandWebUtils 1.1.1 (2026-11-25)<a class="anchor" aria-label="anchor" href="#landwebutils-111-2026-11-25"></a></h2>
 <ul><li><p>New <code><a href="../reference/top_species.html">top_species()</a></code>: the <code>n</code> most abundant species of a landscape from their shares (ties by name, in C-locale order; <code>shares</code> names and <code>n</code> are checked), for reports that keep only the common species (1.1.0.9002).</p></li>
